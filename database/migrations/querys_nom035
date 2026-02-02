@@ -1,0 +1,27 @@
+select * from users where rol_id = 10
+
+
+select * from user_workcenter where user_id in (select id from users where rol_id = 10)
+delete from user_workcenter where user_id in (select id from users where rol_id = 10)
+
+
+select * from user_guide where user_id in (select id from users where rol_id = 10)
+delete from user_guide where user_id in (select id from users where rol_id = 10)
+
+
+
+update user_guide set status ='pending' where id = 4
+
+select * from user_response where user_id in (select id from users where rol_id = 10)
+delete from user_response where user_id in (select id from users where rol_id = 10)
+
+
+
+
+select * from questions where guide_ref = 3 and type = 'question'
+
+select * from user_response where guide_ref = 3
+delete from user_response where guide_ref = 3
+
+
+
