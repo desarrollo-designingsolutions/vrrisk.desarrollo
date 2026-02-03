@@ -19,7 +19,7 @@ use App\Models\Bancos;
 use App\Models\CentroCostos;
 use App\Models\ClientesProveedores;
 use App\Models\EmpresasFinanciero;
-
+use Illuminate\Support\Facades\Log as LogLaravel;
 use App\Models\SubCategorias;
 use App\Models\SubCategoriasItems;
 use App\Models\ControlFinanciero;
@@ -423,6 +423,15 @@ class ControlFinancieroController extends Controller
                 //Consultamos base de planeacion mes anterior
                 $filtroPlanteamiento = ['empresa_id' => $empresaId, 'ano' => $year, 'mes' => $month];
                 $config = PlanteamientosEmpresa::where($filtroPlanteamiento)->first();
+
+                LogLaravel::info('DEBUG calculos', [
+                    'ingresos' => $ingresos,
+                    'config' => $config,
+                    'costos' => $costos,
+                    'year' => $year,
+                    'month' => $month,
+                    'empresaId' => $empresaId,
+                ]);
 
 
                 //Con este dato se actualiza el mes current del for datos del mes pasado

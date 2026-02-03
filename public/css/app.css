@@ -1,0 +1,15 @@
+/* select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: transparent;
+    background-image: url({{ url('/image/arrow_down2.png') }});
+    background-repeat: no-repeat;
+    background-position-x: 98%;
+    background-position-y: 13px;
+    border: 1px solid;
+    border-radius: 2px;
+    margin-right: 23rem;
+    padding: 1rem;
+
+    } */
+
